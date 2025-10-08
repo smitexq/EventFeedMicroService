@@ -1,6 +1,7 @@
 package com.eventHub.EventFeedMicroService.service;
 
 import com.eventHub.EventFeedMicroService.models.Event;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -36,5 +37,14 @@ public class FeedServiceImpl implements FeedService {
                 .stream()
                 .filter(event -> event.getTags().contains(tag))
                 .collect(Collectors.toList());
+    }
+
+
+    @KafkaListener(
+            topics = "event-topic",
+            groupId = "test"
+    )
+    public void test(String msg) {
+        System.out.println(msg);
     }
 }
