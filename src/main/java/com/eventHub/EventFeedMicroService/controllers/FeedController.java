@@ -1,12 +1,10 @@
 package com.eventHub.EventFeedMicroService.controllers;
 
+import com.eventHub.EventFeedMicroService.dto.SignUpCredentialsDTO;
 import com.eventHub.EventFeedMicroService.models.Event;
 import com.eventHub.EventFeedMicroService.service.FeedService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,5 +26,10 @@ public class FeedController {
     @GetMapping("/get_events_by_tag")
     public List<Event> getEventsByTag(@RequestParam(value = "tag") String tag) {
         return feedService.getEventsByTag(tag);
+    }
+
+    @PutMapping("/sign_up_on_event")
+    public void signUpOnEvent(@RequestBody SignUpCredentialsDTO credentialsDTO) {
+        feedService.signUpOnEvent(credentialsDTO);
     }
 }
